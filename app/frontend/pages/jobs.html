@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Matching | Career AI</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .page-content {
+            padding: 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+        }
+
+        .jobs-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 24px;
+        }
+
+        .jobs-card {
+            background: #151f32;
+            border: 1px solid #273449;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .jobs-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .field-group {
+            margin-top: 22px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .field-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus,
+        .field-group textarea:focus {
+            border-color: #8b5cf6;
+        }
+
+        .search-jobs-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .search-jobs-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .job-feature {
+            display: flex;
+            gap: 15px;
+            padding: 19px 0;
+            border-bottom: 1px solid #273449;
+        }
+
+        .job-feature:last-child {
+            border-bottom: none;
+        }
+
+        .job-feature i {
+            color: #a78bfa;
+            min-width: 25px;
+        }
+
+        .job-feature p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .job-results {
+            display: none;
+            margin-top: 25px;
+            background: #151f32;
+            border: 1px solid #273449;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .job-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .job-match-item {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .job-match-item h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .job-match-item p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .job-results details {
+            margin-top: 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .job-results summary {
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .job-results pre {
+            margin-top: 10px;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .jobs-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .page-content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i data-lucide="brain-circuit"></i>
+            <span>Career<span class="text-gradient">AI</span></span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-section-title">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="resume.html" class="nav-link">
+                <i data-lucide="file-user"></i>
+                <span>Resume Analyzer</span>
+            </a>
+
+            <a href="skill-gap.html" class="nav-link">
+                <i data-lucide="target"></i>
+                <span>Skill Gap</span>
+            </a>
+
+            <a href="jobs.html" class="nav-link active">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Matching</span>
+            </a>
+
+            <a href="interview.html" class="nav-link">
+                <i data-lucide="messages-square"></i>
+                <span>Interview Prep</span>
+            </a>
+
+            <a href="roadmap.html" class="nav-link">
+                <i data-lucide="map"></i>
+                <span>Career Roadmap</span>
+            </a>
+
+            <a href="applications.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Applications</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search features...">
+            </div>
+
+            <button class="notification-btn" aria-label="Notifications">
+                <i data-lucide="bell"></i>
+            </button>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <h1>AI Job Matching</h1>
+                <p>Discover career opportunities that match your skills and goals.</p>
+            </div>
+
+
+            <div class="jobs-layout">
+
+                <!-- Job Search Form -->
+                <div class="jobs-card">
+
+                    <h2>Find Matching Jobs</h2>
+
+                    <p style="color:#94a3b8; font-size:13px;">
+                        Enter your career preferences to discover relevant opportunities.
+                    </p>
+
+                    <form id="jobSearchForm">
+
+                        <div class="field-group">
+
+                            <label for="jobRole">Desired Job Role</label>
+
+                            <input
+                                type="text"
+                                id="jobRole"
+                                placeholder="Example: Generative AI Developer"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="jobSkills">Your Skills</label>
+
+                            <textarea
+                                id="jobSkills"
+                                placeholder="Python, FastAPI, LangChain, LangGraph, RAG, FAISS, MySQL"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="jobLocation">Preferred Location</label>
+
+                            <select id="jobLocation" required>
+
+                                <option value="">Select location</option>
+                                <option value="Remote">Remote</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Gurugram">Gurugram</option>
+                                <option value="Noida">Noida</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Dubai">Dubai</option>
+                                <option value="Germany">Germany</option>
+                                <option value="Any">Any Location</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="jobExperience">Experience Level</label>
+
+                            <select id="jobExperience" required>
+
+                                <option value="">Select experience</option>
+                                <option value="Fresher">Fresher</option>
+                                <option value="Internship">Internship</option>
+                                <option value="0-1 Years">0-1 Years</option>
+                                <option value="1-3 Years">1-3 Years</option>
+                                <option value="3+ Years">3+ Years</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="search-jobs-btn"
+                            id="searchJobsBtn"
+                        >
+                            <i data-lucide="sparkles"></i>
+                            Find Matching Jobs
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Feature Information -->
+                <div class="jobs-card">
+
+                    <h2>AI Job Matching Features</h2>
+
+                    <div class="job-feature">
+                        <i data-lucide="brain-circuit"></i>
+                        <div>
+                            <h4>Intelligent Matching</h4>
+                            <p>Compare your profile with job requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="job-feature">
+                        <i data-lucide="map-pin"></i>
+                        <div>
+                            <h4>Location Preferences</h4>
+                            <p>Find opportunities based on your preferred location.</p>
+                        </div>
+                    </div>
+
+                    <div class="job-feature">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        <div>
+                            <h4>Match Score</h4>
+                            <p>Understand how closely your skills match a role.</p>
+                        </div>
+                    </div>
+
+                    <div class="job-feature">
+                        <i data-lucide="briefcase-business"></i>
+                        <div>
+                            <h4>Career Opportunities</h4>
+                            <p>Explore relevant internships and job opportunities.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Results -->
+            <div class="job-results" id="jobResults">
+
+                <h2>Matching Job Results</h2>
+
+                <div class="job-cards-grid" id="jobCardsGrid"></div>
+
+                <details>
+                    <summary>Raw JSON Response</summary>
+                    <pre id="jobResultContent"></pre>
+                </details>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/dashboard.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    const jobSearchForm = document.getElementById("jobSearchForm");
+    const searchJobsBtn = document.getElementById("searchJobsBtn");
+    const jobResultsEl = document.getElementById("jobResults");
+    const jobCardsGrid = document.getElementById("jobCardsGrid");
+    const jobResultContent = document.getElementById("jobResultContent");
+
+    function renderJobMatches(result) {
+        const list = Array.isArray(result)
+            ? result
+            : (result?.matches || result?.jobs || result?.recommendations || result?.data || []);
+
+        jobCardsGrid.innerHTML = "";
+
+        if (Array.isArray(list) && list.length > 0) {
+            list.forEach((job) => {
+                const card = document.createElement("div");
+                card.className = "job-match-item";
+
+                const title = document.createElement("h3");
+                title.textContent = job.role || job.job_title || job.title || "Matched Role";
+
+                const meta = document.createElement("p");
+                const parts = [job.company || job.company_name, job.location].filter(Boolean);
+                const score = job.match_score ?? job.score;
+                if (score !== undefined) parts.push(`Match: ${score}`);
+                meta.textContent = parts.join(" • ") || "AI Recommendation";
+
+                const reason = document.createElement("p");
+                reason.textContent = job.reason || job.summary || job.description || "";
+
+                card.append(title, meta);
+                if (reason.textContent) card.appendChild(reason);
+                jobCardsGrid.appendChild(card);
+            });
+        } else {
+            const card = document.createElement("div");
+            card.className = "job-match-item";
+            const title = document.createElement("h3");
+            title.textContent = "Match Summary";
+            const desc = document.createElement("p");
+            desc.textContent = "See Raw JSON Response below for full details.";
+            card.append(title, desc);
+            jobCardsGrid.appendChild(card);
+        }
+
+        jobResultContent.textContent = JSON.stringify(result, null, 2);
+        jobResultsEl.style.display = "block";
+    }
+
+    jobSearchForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!window.CareerAPI?.matchJobs) {
+            window.CareerAI?.showToast("API service is not loaded.", "error");
+            return;
+        }
+
+        const payload = {
+            target_role: document.getElementById("jobRole").value.trim(),
+            skills: document.getElementById("jobSkills").value
+                .split(",")
+                .map((skill) => skill.trim())
+                .filter(Boolean),
+            preferred_location: document.getElementById("jobLocation").value,
+            experience_level: document.getElementById("jobExperience").value
+        };
+
+        if (
+            !payload.target_role ||
+            !payload.skills.length ||
+            !payload.preferred_location ||
+            !payload.experience_level
+        ) {
+            window.CareerAI?.showToast("Please fill all job matching fields.", "warning");
+            return;
+        }
+
+        searchJobsBtn.disabled = true;
+        searchJobsBtn.textContent = "Finding Jobs...";
+
+        try {
+            const result = await CareerAPI.matchJobs(payload);
+            renderJobMatches(result);
+            window.CareerAI?.showToast("Job matches loaded.", "success");
+        } catch (error) {
+            console.error("Job matching failed:", error);
+            window.handleAPIError?.(error);
+        } finally {
+            searchJobsBtn.disabled = false;
+            searchJobsBtn.innerHTML = '<i data-lucide="sparkles"></i> Find Matching Jobs';
+            lucide.createIcons();
+        }
+    });
+</script>
+
+</body>
+</html>

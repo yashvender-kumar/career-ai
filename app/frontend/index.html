@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Intelligence | AI Career Agent</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+
+                <div class="logo-text">
+                    <h2>Career<span>AI</span></h2>
+                    <p>INTELLIGENCE PLATFORM</p>
+                </div>
+            </div>
+
+
+            <!-- Navigation -->
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="index.html" class="nav-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="pages/resume.html" class="nav-link">
+                    <i data-lucide="file-user"></i>
+                    <span>Resume Analyzer</span>
+                </a>
+
+                <a href="pages/skill-gap.html" class="nav-link">
+                    <i data-lucide="target"></i>
+                    <span>Skill Gap Analyzer</span>
+                </a>
+
+                <a href="pages/jobs.html" class="nav-link">
+                    <i data-lucide="briefcase-business"></i>
+                    <span>Job Matching</span>
+                </a>
+
+                <a href="pages/interview.html" class="nav-link">
+                    <i data-lucide="messages-square"></i>
+                    <span>Interview Preparation</span>
+                </a>
+
+                <a href="pages/roadmap.html" class="nav-link">
+                    <i data-lucide="map"></i>
+                    <span>Career Roadmap</span>
+                </a>
+
+
+                <p class="menu-heading second-heading">
+                    MANAGEMENT
+                </p>
+
+                <a href="pages/applications.html" class="nav-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Application Tracker</span>
+                </a>
+
+            </div>
+
+
+            <!-- Sidebar Bottom -->
+
+            <div class="sidebar-bottom">
+
+                <div class="upgrade-card">
+                    <div class="upgrade-icon">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+
+                    <h3>AI Career Assistant</h3>
+
+                    <p>
+                        Your intelligent partner for building a successful career.
+                    </p>
+
+                    <button class="upgrade-btn" onclick="window.location.href='pages/roadmap.html'">
+                        Explore Career Path
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="sidebar-profile">
+                    <div class="profile-avatar">YK</div>
+
+                    <div class="profile-info">
+                        <h4>Welcome User</h4>
+                        <p>Career Explorer</p>
+                    </div>
+
+                    <i data-lucide="more-horizontal"></i>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Workspace</span>
+                        <i data-lucide="chevron-right"></i>
+                        <strong>Dashboard</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search anything...">
+                        <span>Ctrl K</span>
+                    </div>
+
+                    <button class="icon-button" title="Notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-user">
+                        <div class="profile-avatar">YK</div>
+                        <div>
+                            <h4>My Account</h4>
+                            <p>Personal Workspace</p>
+                        </div>
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <section class="dashboard-content">
+
+                <!-- Welcome Section -->
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="welcome-date">
+                            YOUR CAREER COMMAND CENTER
+                        </p>
+
+                        <h1>
+                            Welcome back, <span>Explorer!</span>
+                        </h1>
+
+                        <p class="welcome-description">
+                            Your AI career intelligence system is ready.
+                            Let's take your career to the next level.
+                        </p>
+                    </div>
+
+                    <button class="primary-button"
+                        onclick="window.location.href='pages/resume.html'">
+
+                        <i data-lucide="plus"></i>
+                        Analyze Resume
+
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon purple">
+                                <i data-lucide="file-check"></i>
+                            </div>
+
+                            <span class="stat-label">RESUME SCORE</span>
+                        </div>
+
+                        <h2>--<small>/100</small></h2>
+
+                        <p>Upload your resume to begin</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon blue">
+                                <i data-lucide="brain"></i>
+                            </div>
+
+                            <span class="stat-label">SKILLS IDENTIFIED</span>
+                        </div>
+
+                        <h2>--</h2>
+
+                        <p>Skills extracted from resume</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon green">
+                                <i data-lucide="briefcase"></i>
+                            </div>
+
+                            <span class="stat-label">JOB MATCHES</span>
+                        </div>
+
+                        <h2>--</h2>
+
+                        <p>Jobs matching your profile</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <div class="stat-icon orange">
+                                <i data-lucide="send"></i>
+                            </div>
+
+                            <span class="stat-label">APPLICATIONS</span>
+                        </div>
+
+                        <h2>--</h2>
+
+                        <p>Track your job applications</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAIN DASHBOARD GRID -->
+
+                <div class="dashboard-grid">
+
+
+                    <!-- Career Overview -->
+
+                    <div class="panel career-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Career Overview</h2>
+                                <p>Your professional growth at a glance</p>
+                            </div>
+
+                            <button class="more-button">
+                                <i data-lucide="ellipsis"></i>
+                            </button>
+
+                        </div>
+
+
+                        <div class="career-empty-state">
+
+                            <div class="empty-icon">
+                                <i data-lucide="chart-no-axes-combined"></i>
+                            </div>
+
+                            <h3>Your career journey starts here</h3>
+
+                            <p>
+                                Analyze your resume to generate your
+                                personalized career insights and analytics.
+                            </p>
+
+                            <button class="secondary-button"
+                                onclick="window.location.href='pages/resume.html'">
+
+                                Get Started
+                                <i data-lucide="arrow-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AI Assistant -->
+
+                    <div class="panel ai-panel">
+
+                        <div class="panel-header">
+
+                            <div class="ai-heading">
+
+                                <div class="ai-icon">
+                                    <i data-lucide="sparkles"></i>
+                                </div>
+
+                                <div>
+                                    <h2>AI Career Assistant</h2>
+                                    <p>Your intelligent career guide</p>
+                                </div>
+
+                            </div>
+
+                            <span class="online-status">
+                                <span></span> Online
+                            </span>
+
+                        </div>
+
+
+                        <div class="assistant-content">
+
+                            <div class="assistant-message">
+                                <div class="assistant-avatar">
+                                    <i data-lucide="bot"></i>
+                                </div>
+
+                                <div class="message-bubble">
+
+                                    <h4>Hello, Explorer! 👋</h4>
+
+                                    <p>
+                                        I'm your AI Career Assistant.
+                                        I can help you analyze your resume,
+                                        identify skill gaps and discover
+                                        new career opportunities.
+                                    </p>
+
+                                </div>
+                            </div>
+
+
+                            <p class="suggestion-heading">
+                                TRY ASKING
+                            </p>
+
+                            <button class="suggestion-btn"
+                                onclick="window.location.href='pages/resume.html'">
+
+                                <i data-lucide="file-search"></i>
+                                Analyze my resume
+
+                            </button>
+
+                            <button class="suggestion-btn"
+                                onclick="window.location.href='pages/skill-gap.html'">
+
+                                <i data-lucide="target"></i>
+                                Find my missing skills
+
+                            </button>
+
+                            <button class="suggestion-btn"
+                                onclick="window.location.href='pages/roadmap.html'">
+
+                                <i data-lucide="route"></i>
+                                Create my career roadmap
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- BOTTOM SECTION -->
+
+                <div class="bottom-grid">
+
+
+                    <!-- Recent Activity -->
+
+                    <div class="panel activity-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Recent Activity</h2>
+                                <p>Your latest career activities</p>
+                            </div>
+
+                            <span class="view-all">View All</span>
+
+                        </div>
+
+
+                        <div class="activity-empty">
+
+                            <i data-lucide="history"></i>
+
+                            <p>No recent activity yet.</p>
+
+                            <span>Your activities will appear here.</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Quick Actions -->
+
+                    <div class="panel quick-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Quick Actions</h2>
+                                <p>Continue building your career</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+                            <a href="pages/resume.html" class="quick-action">
+                                <div class="quick-icon purple">
+                                    <i data-lucide="upload"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Upload Resume</h4>
+                                    <p>Analyze your profile</p>
+                                </div>
+
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+
+                            <a href="pages/jobs.html" class="quick-action">
+                                <div class="quick-icon blue">
+                                    <i data-lucide="search"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Explore Jobs</h4>
+                                    <p>Discover opportunities</p>
+                                </div>
+
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+
+                            <a href="pages/interview.html" class="quick-action">
+                                <div class="quick-icon green">
+                                    <i data-lucide="messages-square"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Practice Interview</h4>
+                                    <p>Improve your answers</p>
+                                </div>
+
+                                <i data-lucide="arrow-up-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <p>
+                        © 2026 CareerAI Intelligence Platform.
+                        Powered by Artificial Intelligence.
+                    </p>
+
+                    <div>
+                        <span>AI Powered</span>
+                        <span>•</span>
+                        <span>Built for Career Growth</span>
+                    </div>
+
+                </footer>
+
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+<script src="js/app.js"></script>
+<script src="js/api.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/dashboard.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

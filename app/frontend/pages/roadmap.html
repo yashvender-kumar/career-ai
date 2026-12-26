@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap | Career AI</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .page-content {
+            padding: 30px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #94a3b8;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+
+        .roadmap-card {
+            background: #151f32;
+            border: 1px solid #273449;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .roadmap-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .field-group {
+            margin-top: 22px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .field-group input,
+        .field-group select,
+        .field-group textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .field-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus,
+        .field-group textarea:focus {
+            border-color: #8b5cf6;
+        }
+
+        .roadmap-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .roadmap-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .roadmap-feature {
+            display: flex;
+            gap: 15px;
+            padding: 19px 0;
+            border-bottom: 1px solid #273449;
+        }
+
+        .roadmap-feature:last-child {
+            border-bottom: none;
+        }
+
+        .roadmap-feature i {
+            color: #a78bfa;
+            min-width: 25px;
+        }
+
+        .roadmap-feature p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .roadmap-result {
+            display: none;
+            margin-top: 25px;
+            background: #151f32;
+            border: 1px solid #273449;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .roadmap-phases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .roadmap-phase-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .roadmap-phase-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .roadmap-phase-card p,
+        .roadmap-phase-card li {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .roadmap-phase-card ul {
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+
+        .roadmap-result details {
+            margin-top: 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .roadmap-result summary {
+            cursor: pointer;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .roadmap-result pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: 10px;
+            color: #cbd5e1;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i data-lucide="brain-circuit"></i>
+            <span>Career<span class="text-gradient">AI</span></span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-section-title">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="resume.html" class="nav-link">
+                <i data-lucide="file-user"></i>
+                <span>Resume Analyzer</span>
+            </a>
+
+            <a href="skill-gap.html" class="nav-link">
+                <i data-lucide="target"></i>
+                <span>Skill Gap</span>
+            </a>
+
+            <a href="jobs.html" class="nav-link">
+                <i data-lucide="briefcase-business"></i>
+                <span>Job Matching</span>
+            </a>
+
+            <a href="interview.html" class="nav-link">
+                <i data-lucide="messages-square"></i>
+                <span>Interview Prep</span>
+            </a>
+
+            <a href="roadmap.html" class="nav-link active">
+                <i data-lucide="map"></i>
+                <span>Career Roadmap</span>
+            </a>
+
+            <a href="applications.html" class="nav-link">
+                <i data-lucide="clipboard-list"></i>
+                <span>Applications</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Search features...">
+            </div>
+
+            <button class="notification-btn" aria-label="Notifications">
+                <i data-lucide="bell"></i>
+            </button>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <h1>AI Career Roadmap</h1>
+
+                <p>
+                    Build a personalized learning path to reach your dream career.
+                </p>
+
+            </div>
+
+
+            <div class="roadmap-grid">
+
+                <!-- Roadmap Form -->
+                <div class="roadmap-card">
+
+                    <h2>Create Your Career Roadmap</h2>
+
+                    <p style="color:#94a3b8;font-size:13px;">
+                        Tell AI about your career goals and learning preferences.
+                    </p>
+
+                    <form id="roadmapForm">
+
+                        <div class="field-group">
+
+                            <label for="careerGoal">Your Career Goal</label>
+
+                            <input
+                                type="text"
+                                id="careerGoal"
+                                placeholder="Example: AI Agent Engineer"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="roadmapSkills">Current Skills</label>
+
+                            <textarea
+                                id="roadmapSkills"
+                                placeholder="Python, FastAPI, LangChain, LangGraph, RAG, MySQL"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="learningLevel">Current Level</label>
+
+                            <select id="learningLevel" required>
+
+                                <option value="">Select your level</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="learningHours">Daily Learning Time</label>
+
+                            <select id="learningHours" required>
+
+                                <option value="">Select learning time</option>
+                                <option value="1 hour">1 hour</option>
+                                <option value="2 hours">2 hours</option>
+                                <option value="3 hours">3 hours</option>
+                                <option value="4 hours">4 hours</option>
+                                <option value="5+ hours">5+ hours</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="field-group">
+
+                            <label for="roadmapDuration">Target Duration</label>
+
+                            <select id="roadmapDuration" required>
+
+                                <option value="">Select duration</option>
+                                <option value="1 month">1 month</option>
+                                <option value="3 months">3 months</option>
+                                <option value="6 months">6 months</option>
+                                <option value="12 months">12 months</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="roadmap-button"
+                            id="generateRoadmapBtn"
+                        >
+                            <i data-lucide="sparkles"></i>
+                            Generate My Roadmap
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Roadmap Features -->
+                <div class="roadmap-card">
+
+                    <h2>What Your Roadmap Includes</h2>
+
+                    <div class="roadmap-feature">
+
+                        <i data-lucide="book-open"></i>
+
+                        <div>
+                            <h4>Learning Path</h4>
+                            <p>Understand which topics to learn in sequence.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="roadmap-feature">
+
+                        <i data-lucide="code"></i>
+
+                        <div>
+                            <h4>Practical Projects</h4>
+                            <p>Build projects to strengthen your technical skills.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="roadmap-feature">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <div>
+                            <h4>Learning Timeline</h4>
+                            <p>Get a structured learning schedule.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="roadmap-feature">
+
+                        <i data-lucide="briefcase-business"></i>
+
+                        <div>
+                            <h4>Career Preparation</h4>
+                            <p>Prepare for internships and relevant job opportunities.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Generated Roadmap -->
+            <div class="roadmap-result" id="roadmapResult">
+
+                <h2>Your Generated Career Roadmap</h2>
+
+                <div class="roadmap-phases" id="roadmapPhases"></div>
+
+                <details>
+                    <summary>Raw JSON Response</summary>
+                    <pre id="roadmapResultContent"></pre>
+                </details>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script src="../js/api.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/dashboard.js"></script>
+
+<script>
+    lucide.createIcons();
+
+    const roadmapForm = document.getElementById("roadmapForm");
+    const generateRoadmapBtn = document.getElementById("generateRoadmapBtn");
+    const roadmapResultEl = document.getElementById("roadmapResult");
+    const roadmapPhasesEl = document.getElementById("roadmapPhases");
+    const roadmapResultContent = document.getElementById("roadmapResultContent");
+
+    function renderRoadmap(result) {
+        const phases = Array.isArray(result)
+            ? result
+            : (result?.phases || result?.roadmap || result?.steps || result?.data || []);
+
+        roadmapPhasesEl.innerHTML = "";
+
+        if (Array.isArray(phases) && phases.length > 0) {
+            phases.forEach((phase, index) => {
+                const card = document.createElement("div");
+                card.className = "roadmap-phase-card";
+
+                const title = document.createElement("h3");
+                title.textContent = phase.stage || phase.title || phase.phase || phase.name || `Phase ${index + 1}`;
+                card.appendChild(title);
+
+                const desc = phase.duration || phase.description || phase.summary;
+                if (desc) {
+                    const p = document.createElement("p");
+                    p.textContent = `Duration: ${desc}`;
+                    card.appendChild(p);
+                }
+
+                const items = phase.topics || phase.tasks || phase.projects || phase.milestones;
+                if (Array.isArray(items) && items.length) {
+                    const ul = document.createElement("ul");
+                    items.forEach((item) => {
+                        const li = document.createElement("li");
+                        li.textContent = typeof item === "string" ? item : JSON.stringify(item);
+                        ul.appendChild(li);
+                    });
+                    card.appendChild(ul);
+                }
+
+                if (phase.project) {
+                    const proj = document.createElement("p");
+                    proj.textContent = `Project: ${phase.project}`;
+                    card.appendChild(proj);
+                }
+
+                if (phase.goal) {
+                    const goal = document.createElement("p");
+                    goal.textContent = `Goal: ${phase.goal}`;
+                    card.appendChild(goal);
+                }
+
+                roadmapPhasesEl.appendChild(card);
+            });
+        } else {
+            const card = document.createElement("div");
+            card.className = "roadmap-phase-card";
+            const h3 = document.createElement("h3");
+            h3.textContent = "Roadmap Summary";
+            const p = document.createElement("p");
+            p.textContent = "See Raw JSON Response below for the full plan.";
+            card.append(h3, p);
+            roadmapPhasesEl.appendChild(card);
+        }
+
+        roadmapResultContent.textContent = JSON.stringify(result, null, 2);
+        roadmapResultEl.style.display = "block";
+    }
+
+    roadmapForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!window.CareerAPI?.generateRoadmap) {
+            window.CareerAI?.showToast("API service is not loaded.", "error");
+            return;
+        }
+
+        const goalValue = document.getElementById("careerGoal").value.trim();
+        const levelValue = document.getElementById("learningLevel").value;
+        const skillsList = document.getElementById("roadmapSkills").value
+            .split(",")
+            .map((skill) => skill.trim())
+            .filter(Boolean);
+
+        const payload = {
+            target_role: goalValue,
+            career_goal: goalValue,
+            current_skills: skillsList,
+            experience_level: levelValue,
+            current_level: levelValue,
+            daily_learning_time: document.getElementById("learningHours").value,
+            target_duration: document.getElementById("roadmapDuration").value
+        };
+
+        generateRoadmapBtn.disabled = true;
+        generateRoadmapBtn.textContent = "Generating Roadmap...";
+
+        try {
+            const result = await CareerAPI.generateRoadmap(payload);
+            renderRoadmap(result);
+            window.CareerAI?.showToast("Roadmap generated.", "success");
+        } catch (error) {
+            console.error("Roadmap generation failed:", error);
+            window.handleAPIError?.(error);
+        } finally {
+            generateRoadmapBtn.disabled = false;
+            generateRoadmapBtn.innerHTML = '<i data-lucide="sparkles"></i> Generate My Roadmap';
+            lucide.createIcons();
+        }
+    });
+</script>
+
+</body>
+</html>

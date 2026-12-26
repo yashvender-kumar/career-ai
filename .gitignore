@@ -1,0 +1,30 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local vector store & uploaded user files
+faiss_db/
+chroma_db/
+uploads/
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE & OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
